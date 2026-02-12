@@ -1,0 +1,71 @@
+{
+  "workDuration": {
+    "type": "number",
+    "label": "Work Duration (minutes)",
+    "value": 25,
+    "group": "Timer Settings"
+  },
+  "shortBreakDuration": {
+    "type": "number",
+    "label": "Short Break Duration (minutes)",
+    "value": 5,
+    "group": "Timer Settings"
+  },
+  "longBreakDuration": {
+    "type": "number",
+    "label": "Long Break Duration (minutes)",
+    "value": 15,
+    "group": "Timer Settings"
+  },
+  "sessionsBeforeLongBreak": {
+    "type": "number",
+    "label": "Sessions Before Long Break",
+    "value": 4,
+    "group": "Timer Settings"
+  },
+  "autoStart": {
+    "type": "dropdown",
+    "label": "Auto-Start Timer",
+    "value": "true",
+    "options": {
+      "true": "Yes — auto-cycle phases",
+      "false": "No — wait for chat command"
+    },
+    "group": "Timer Settings"
+  },
+  "commandPrefix": {
+    "type": "text",
+    "label": "Chat Command Prefix",
+    "value": "!pom",
+    "group": "Chat Commands"
+  },
+  "commandPermission": {
+    "type": "dropdown",
+    "label": "Who Can Use Commands",
+    "value": "mods",
+    "options": {
+      "everyone": "Everyone",
+      "mods": "Mods & Broadcaster",
+      "broadcaster": "Broadcaster Only"
+    },
+    "group": "Chat Commands"
+  },
+  "fontFamily": {
+    "type": "text",
+    "label": "Font Family",
+    "value": "'Source Code Pro', monospace",
+    "group": "Appearance"
+  },
+  "bgColor": {
+    "type": "colorpicker",
+    "label": "Background Color",
+    "value": "#1e1e2e",
+    "group": "Appearance"
+  },
+  "accentColor": {
+    "type": "colorpicker",
+    "label": "Accent Color (progress bar)",
+    "value": "#50fa7b",
+    "group": "Appearance"
+  }
+}

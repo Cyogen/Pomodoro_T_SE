@@ -1,0 +1,277 @@
+/* === PomTimer — Modern Dark CLI Theme === */
+/* Dracula-inspired palette */
+
+:root {
+  --bg-color: {{bgColor}};
+  --bg-body: #282a36;
+  --accent: {{accentColor}};
+  --cyan: #8be9fd;
+  --yellow: #f1fa8c;
+  --magenta: #ff79c6;
+  --orange: #ffb86c;
+  --red: #ff5555;
+  --green: #50fa7b;
+  --white: #f8f8f2;
+  --comment: #6272a4;
+  --font: {{fontFamily}};
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: transparent;
+  overflow: hidden;
+}
+
+.terminal {
+  font-family: var(--font);
+  width: 420px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  border: 1px solid #44475a;
+}
+
+/* Title bar */
+.title-bar {
+  background: #21222c;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 10px;
+  border-bottom: 1px solid #44475a;
+}
+
+.title-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.btn-close {
+  background: var(--red);
+}
+
+.btn-minimize {
+  background: var(--yellow);
+}
+
+.btn-maximize {
+  background: var(--green);
+}
+
+.title-text {
+  color: var(--comment);
+  font-size: 11px;
+  flex: 1;
+  text-align: center;
+  padding-right: 40px;
+}
+
+/* Terminal body */
+.terminal-body {
+  background: var(--bg-color);
+  padding: 12px 14px;
+  min-height: 260px;
+}
+
+/* Log area */
+.log {
+  min-height: 100px;
+  max-height: 140px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.log-line {
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.log-line.system {
+  color: var(--comment);
+}
+
+.log-line.info {
+  color: var(--cyan);
+}
+
+.log-line.success {
+  color: var(--green);
+}
+
+.log-line.warn {
+  color: var(--yellow);
+}
+
+.log-line.error {
+  color: var(--red);
+}
+
+.log-line.command {
+  color: var(--magenta);
+}
+
+.log-timestamp {
+  color: var(--comment);
+}
+
+/* Dividers */
+.divider {
+  color: #44475a;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+
+/* Status row */
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.label {
+  color: var(--comment);
+}
+
+.value {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.separator {
+  color: #44475a;
+}
+
+/* Phase colors */
+.phase-work {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.phase-shortBreak {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.phase-longBreak {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+/* Timer */
+.timer-row {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.timer {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(248, 248, 242, 0.15);
+}
+
+.timer.warning {
+  color: var(--yellow);
+  text-shadow: 0 0 20px rgba(241, 250, 140, 0.25);
+}
+
+.timer.critical {
+  color: var(--red);
+  animation: pulse 1s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255, 85, 85, 0.35);
+}
+
+/* Progress bar */
+.progress-row {
+  font-size: 13px;
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+}
+
+.progress-bar {
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.progress-pct {
+  color: var(--white);
+  font-weight: 700;
+  margin-left: 6px;
+  min-width: 36px;
+  text-align: right;
+}
+
+/* Prompt row */
+.prompt-row {
+  font-size: 12px;
+  padding-top: 4px;
+  line-height: 1.6;
+}
+
+.prompt-user {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.prompt-sep {
+  color: var(--white);
+}
+
+.prompt-path {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.prompt-dollar {
+  color: var(--white);
+}
+
+/* Blinking cursor */
+.cursor {
+  color: var(--white);
+  animation: blink 1s step-end infinite;
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Phase transition flash */
+.terminal-body.flash {
+  animation: termFlash 0.6s ease-out;
+}
+
+@keyframes termFlash {
+  0% { background: #44475a; }
+  100% { background: var(--bg-color); }
+}

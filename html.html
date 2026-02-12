@@ -1,0 +1,35 @@
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+
+<div id="terminal" class="terminal">
+  <div class="title-bar">
+    <div class="title-buttons">
+      <span class="btn btn-close"></span>
+      <span class="btn btn-minimize"></span>
+      <span class="btn btn-maximize"></span>
+    </div>
+    <div class="title-text">pomtimer — bash — 80x24</div>
+  </div>
+  <div class="terminal-body">
+    <div id="log" class="log"></div>
+    <div class="divider">─────────────────────────────────────────</div>
+    <div class="status-row">
+      <span class="label">Phase:</span>
+      <span id="phase" class="phase-work">WORK</span>
+      <span class="separator">|</span>
+      <span class="label">Session:</span>
+      <span id="session" class="value">1/4</span>
+    </div>
+    <div class="timer-row">
+      <span id="timer" class="timer">25:00</span>
+    </div>
+    <div class="progress-row">
+      <span class="label">Progress: </span>
+      <span id="progress-bar" class="progress-bar">[░░░░░░░░░░░░░░░░░░░░]</span>
+      <span id="progress-pct" class="progress-pct">  0%</span>
+    </div>
+    <div class="divider">─────────────────────────────────────────</div>
+    <div class="prompt-row">
+      <span class="prompt-user">user@pom</span><span class="prompt-sep">:</span><span class="prompt-path">~</span><span class="prompt-dollar">$ </span><span id="cursor" class="cursor">_</span>
+    </div>
+  </div>
+</div>
